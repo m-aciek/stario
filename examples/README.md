@@ -7,6 +7,7 @@ Runnable reference apps for Stario. Clone the [stario repository](https://github
 | **[Tiles](https://github.com/stariodev/tiles)** | Its own repository | Yes — collaborative board, SSE + Relay |
 | **[hello-world](hello-world/)** | Single `main.py` | One route, one HTML page |
 | **[jinja](jinja/)** | `main.py` + Jinja templates | Shared counter with live SSE updates |
+| **[fluent](fluent/)** | `main.py` + Fluent translations | English/Polish localization, plurals, and fallback |
 | **[chat-room](chat-room/)** | Multi-file `app/features/*` | Larger layout with SQLite and tests |
 
 ## Quick start (Tiles)

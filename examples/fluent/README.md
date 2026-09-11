@@ -22,13 +22,13 @@ previews can be bookmarked or opened in separate tabs with different languages.
 
 - [`main.py`](main.py) creates one `FluentLocalization` per supported locale
   during app bootstrap. Each request selects its own localization from `lang`.
-  Missing or unsupported language codes use `en-US`; this example does not
+  Missing or unsupported language codes use `en`; this example does not
   negotiate `Accept-Language` or persist a language cookie.
-- [`locales/en-US/main.ftl`](locales/en-US/main.ftl) and
+- [`locales/en/main.ftl`](locales/en/main.ftl) and
   [`locales/pl/main.ftl`](locales/pl/main.ftl) contain the UI text, variables,
   and plural rules. Python passes the item count as an integer; Fluent chooses
   the plural variant and formats numbers.
-- The Polish localization uses `en-US` as its fallback. `fallback-message`
+- The Polish localization uses `en` as its fallback. `fallback-message`
   deliberately exists only in English, so the Polish page demonstrates a
   missing translation without showing a message ID. If a message is missing
   from every locale, Fluent returns its ID.

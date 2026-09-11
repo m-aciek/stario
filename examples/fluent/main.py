@@ -13,9 +13,24 @@ from stario import App, Context, Route, Span, Writer
 from stario.markup import html as h
 
 HOME = Route.get("/")
-DEFAULT_LOCALE = "en-US"
-LANGUAGES = {"en-US": "English", "pl": "Polski"}
+DEFAULT_LOCALE = "en"
+LANGUAGES = {"en": "English", "pl": "Polski"}
 LOCALES_DIR = Path(__file__).resolve().parent / "locales"
+
+
+class Localizations:
+    """Shared localizations for this demo process."""
+
+    def __init__(self) -> None:
+        loader = FluentResourceLoader(str(LOCALES_DIR / "{locale}"))
+        self.localizations = {
+            locale: FluentLocalization(
+                [locale] if locale == DEFAULT_LOCALE else [locale, DEFAULT_LOCALE],
+                ["main.ftl"],
+                loader,
+            )
+            for locale in LANGUAGES
+        }
 
 
 def home_view(l10n: FluentLocalization, locale: str, name: str, count: int):
@@ -93,7 +108,7 @@ def home_view(l10n: FluentLocalization, locale: str, name: str, count: int):
                 ),
                 h.Section(
                     h.H2(t("fallback-heading")),
-                    # This message intentionally exists only in en-US.
+                    # This message intentionally exists only in en.
                     h.P(
                         {"id": "fallback", "lang": DEFAULT_LOCALE},
                         t("fallback-message"),
@@ -104,24 +119,13 @@ def home_view(l10n: FluentLocalization, locale: str, name: str, count: int):
     )
 
 
-async def bootstrap(app: App, span: Span):
-    span.attr("app.name", "fluent")
-    loader = FluentResourceLoader(str(LOCALES_DIR / "{locale}"))
-    localizations = {
-        locale: FluentLocalization(
-            [locale] if locale == DEFAULT_LOCALE else [locale, DEFAULT_LOCALE],
-            ["main.ftl"],
-            loader,
-        )
-        for locale in LANGUAGES
-    }
-
-    async def home(c: Context, w: Writer) -> None:
+def home(state: Localizations):
+    async def handler(c: Context, w: Writer) -> None:
         query = c.req.query
         requested_locale = query.get("lang", DEFAULT_LOCALE)
         # Only supported locales reach the loader; selection is per request.
         locale = requested_locale if requested_locale in LANGUAGES else DEFAULT_LOCALE
-        l10n = localizations[locale]
+        l10n = state.localizations[locale]
         w.headers.set("content-language", locale)
         try:
             count = int(query.get("count", "1"))
@@ -133,5 +137,12 @@ async def bootstrap(app: App, span: Span):
         name = query.get("name", "").strip()[:100]
         responses.html(w, home_view(l10n, locale, name, count))
 
-    app.add(HOME, home)
+    return handler
+
+
+async def bootstrap(app: App, span: Span):
+    span.attr("app.name", "fluent")
+    state = Localizations()
+
+    app.add(HOME, home(state))
     yield

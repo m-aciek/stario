@@ -17,10 +17,10 @@ def readable(text: str) -> str:
 @pytest.mark.parametrize(
     ("locale", "count", "expected"),
     [
-        ("en-US", 0, "You have 0 items."),
-        ("en-US", 1, "You have 1 item."),
-        ("en-US", 2, "You have 2 items."),
-        ("en-US", 1234, "You have 1,234 items."),
+        ("en", 0, "You have 0 items."),
+        ("en", 1, "You have 1 item."),
+        ("en", 2, "You have 2 items."),
+        ("en", 1234, "You have 1,234 items."),
         ("pl", 0, "Masz 0 elementów."),
         ("pl", 1, "Masz 1 element."),
         ("pl", 2, "Masz 2 elementy."),
@@ -45,13 +45,13 @@ async def test_selection_fallback_and_independent_requests():
         assert "Cześć, Ada!" in readable(polish.text)
         assert "Stario mówi językiem Fluent" in polish.text
         assert '<option value="pl" selected lang="pl">' in polish.text
-        assert 'id="fallback" lang="en-US"' in polish.text
+        assert 'id="fallback" lang="en"' in polish.text
         assert "This message is available in English" in polish.text
 
         for params in ({}, {"lang": "unknown"}, {"lang": "../../pl"}):
             english = await client.get("/", params=params)
             assert english.status_code == 200
-            assert english.headers.get("content-language") == "en-US"
+            assert english.headers.get("content-language") == "en"
             assert "Hello, guest!" in readable(english.text)
             assert "Stario speaks Fluent" in english.text
 

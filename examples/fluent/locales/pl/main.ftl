@@ -15,4 +15,4 @@ item-count = { $count ->
     }
 invalid-count = Wpisz liczbę całkowitą od 0 do 1000000.
 fallback-heading = Zapasowe tłumaczenie
-# fallback-message is intentionally absent; Fluent falls back to en-US.
+# fallback-message is intentionally absent; Fluent falls back to en.

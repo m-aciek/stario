@@ -32,7 +32,9 @@ def readable(text: str) -> str:
 )
 async def test_localized_counts(locale, count, expected):
     async with TestClient(bootstrap) as client:
-        page = await client.get("/", params={"lang": locale, "count": count})
+        page = await client.get(
+            "/", headers={"Accept-Language": locale}, params={"count": count}
+        )
         assert page.status_code == 200
         assert page.headers.get("content-language") == locale
         assert f'<html lang="{locale}">' in page.text
@@ -41,15 +43,21 @@ async def test_localized_counts(locale, count, expected):
 
 async def test_selection_fallback_and_independent_requests():
     async with TestClient(bootstrap) as client:
-        polish = await client.get("/", params={"lang": "pl", "name": "Ada"})
+        polish = await client.get(
+            "/", headers={"Accept-Language": "pl"}, params={"name": "Ada"}
+        )
         assert "Cześć, Ada!" in readable(polish.text)
         assert "Stario mówi językiem Fluent" in polish.text
-        assert '<option value="pl" selected lang="pl">' in polish.text
+        assert 'name="lang"' not in polish.text
         assert 'id="fallback" lang="en"' in polish.text
         assert "This message is available in English" in polish.text
 
-        for params in ({}, {"lang": "unknown"}, {"lang": "../../pl"}):
-            english = await client.get("/", params=params)
+        for headers in (
+            {},
+            {"Accept-Language": "unknown"},
+            {"Accept-Language": "../../pl"},
+        ):
+            english = await client.get("/", headers=headers)
             assert english.status_code == 200
             assert english.headers.get("content-language") == "en"
             assert "Hello, guest!" in readable(english.text)
@@ -59,9 +67,12 @@ async def test_selection_fallback_and_independent_requests():
 @pytest.mark.parametrize("count", ["", "abc", "1.5", "-1", "1000001"])
 async def test_invalid_count_is_localized(count):
     async with TestClient(bootstrap) as client:
-        response = await client.get("/", params={"lang": "pl", "count": count})
+        response = await client.get(
+            "/", headers={"Accept-Language": "pl"}, params={"count": count}
+        )
         assert response.status_code == 400
         assert response.headers.get("content-language") == "pl"
+        assert "accept-language" in response.headers.get("vary").lower()
         assert response.text == "Wpisz liczbę całkowitą od 0 do 1000000."
 
 
@@ -109,6 +120,52 @@ def test_resources_parse_and_format_without_errors(locale):
 async def test_resources_load_from_another_working_directory(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     async with TestClient(bootstrap) as client:
-        page = await client.get("/", params={"lang": "pl"})
+        page = await client.get("/", headers={"Accept-Language": "pl"})
         assert page.status_code == 200
+        assert "Stario mówi językiem Fluent" in page.text
+
+
+@pytest.mark.parametrize(
+    ("header", "locale"),
+    [
+        ("", "en"),
+        ("pl-PL,pl;q=0.9,en;q=0.8", "pl"),
+        ("en-US,en;q=0.9,pl;q=0.8", "en"),
+        ("en;q=0.2,pl;q=0.9", "pl"),
+        ("pl;q=0.2,en;q=0.9", "en"),
+        ("de,pl;q=0.8,en;q=0.5", "pl"),
+        ("pl,en", "pl"),
+        ("en,pl", "en"),
+        ("PL-pl ; Q=0.9, en;q=0.5", "pl"),
+        ("pl;q=0,en;q=0.5", "en"),
+        ("*", "en"),
+        ("en;q=0,*;q=0.5", "pl"),
+        ("pl;q=0,*;q=0.5", "en"),
+        ("en;q=0.1,*;q=0.8", "pl"),
+        ("pl;q=0.9,*;q=0.5", "pl"),
+        ("pl;q=0,en;q=0", "en"),
+        ("de,fr;q=0.8", "en"),
+        ("pl;q=invalid,en", "en"),
+        ("en;q=2,pl;q=0.5", "pl"),
+        ("en;q=-1,pl;q=0.5", "pl"),
+        ("en;q=nan,pl;q=0.5", "pl"),
+        ("en;q=0.1234,pl;q=0.1", "pl"),
+        ("../../pl,en", "en"),
+    ],
+)
+async def test_accept_language_negotiation(header, locale):
+    async with TestClient(bootstrap) as client:
+        page = await client.get("/", headers={"Accept-Language": header})
+        assert page.status_code == 200
+        assert page.headers.get("content-language") == locale
+        assert f'<html lang="{locale}">' in page.text
+        assert "accept-language" in page.headers.get("vary").lower()
+
+
+async def test_language_query_does_not_override_header():
+    async with TestClient(bootstrap) as client:
+        page = await client.get(
+            "/", headers={"Accept-Language": "pl"}, params={"lang": "en"}
+        )
+        assert page.headers.get("content-language") == "pl"
         assert "Stario mówi językiem Fluent" in page.text

@@ -1,6 +1,5 @@
 page-title = Stario speaks Fluent
-intro = Choose a language, enter your name, and try different item counts.
-language-label = Language
+intro = Enter your name and try different item counts. The language follows your browser preferences.
 name-label = Your name
 count-label = Number of items
 update-button = Update preview

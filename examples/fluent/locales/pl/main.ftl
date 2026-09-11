@@ -1,6 +1,5 @@
 page-title = Stario mówi językiem Fluent
-intro = Wybierz język, wpisz swoje imię i wypróbuj różne liczby elementów.
-language-label = Język
+intro = Wpisz swoje imię i wypróbuj różne liczby elementów. Język zależy od preferencji przeglądarki.
 name-label = Twoje imię
 count-label = Liczba elementów
 update-button = Odśwież podgląd

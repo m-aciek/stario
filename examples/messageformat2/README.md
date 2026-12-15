@@ -9,10 +9,10 @@ is kept in the URL, so each version can be bookmarked or shared.
 ## Run
 
 ```bash
-git clone https://github.com/bobowski/stario.git
+git clone https://github.com/stariodev/stario.git
 cd stario/examples/messageformat2
 uv sync
-uv run stario watch main:bootstrap
+uv run python -m main
 ```
 
 Open http://127.0.0.1:8000. Try counts **1**, **2**, **5**, **12**, and **22**

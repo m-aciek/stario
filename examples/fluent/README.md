@@ -8,10 +8,10 @@ without JavaScript.
 ## Run
 
 ```bash
-git clone https://github.com/bobowski/stario.git
+git clone https://github.com/stariodev/stario.git
 cd stario/examples/fluent
 uv sync
-uv run stario watch main:bootstrap
+uv run python -m main
 ```
 
 Open http://127.0.0.1:8000. Set Polish as your browser's preferred language

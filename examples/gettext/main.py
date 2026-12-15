@@ -1,18 +1,15 @@
 """Python gettext localization rendered with Stario markup.
 
-Run with: uv run stario watch main:bootstrap
-      or: uv run stario serve main:bootstrap
+Run with: uv run python -m main
 """
 
 import re
 from gettext import GNUTranslations, NullTranslations, translation as load_translation
 from pathlib import Path
 
-import stario.responses as responses
-from stario import App, Context, Route, Span, Writer
-from stario.markup import html as h
+from stario import App, Context, Route, Span, Writer, h, serve
 
-HOME = Route.get("/")
+HOME = Route("GET /")
 DEFAULT_LOCALE = "en"
 LANGUAGES = ("en", "pl")
 LOCALES_DIR = Path(__file__).resolve().parent / "locales"
@@ -167,17 +164,22 @@ async def home(c: Context, w: Writer) -> None:
         if not 0 <= count <= 1000000:
             raise ValueError
     except ValueError:
-        responses.text(
-            w,
+        w.text(
             translations.gettext("Enter a whole number from 0 to 1000000."),
             status=400,
         )
         return
     name = query.get("name", "").strip()[:100]
-    responses.html(w, home_view(locale, translations, name, count))
+    w.html(home_view(locale, translations, name, count))
 
 
 async def bootstrap(app: App, span: Span):
     span.attr("app.name", "gettext")
     app.add(HOME, home)
     yield
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    asyncio.run(serve(bootstrap))

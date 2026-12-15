@@ -1,7 +1,6 @@
 """Shared counter with Jinja templates, Fluent translations, and live SSE updates.
 
-Run with: uv run stario watch main:bootstrap
-      or: uv run stario serve main:bootstrap
+Run with: uv run python -m main
 """
 
 from pathlib import Path
@@ -9,14 +8,13 @@ from pathlib import Path
 from fluent.runtime import FluentLocalization, FluentResourceLoader
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-import stario.responses as responses
-from stario import App, Context, Relay, Route, Span, Writer
+from stario import App, Context, Relay, Route, SafeString, Span, Writer, serve
 from stario.datastar import DATASTAR_CDN_URL, SSE
 
-HOME = Route.get("/")
-SUBSCRIBE = Route.get("/subscribe")
-INCREMENT = Route.post("/increment")
-RESET = Route.post("/reset")
+HOME = Route("GET /")
+SUBSCRIBE = Route("GET /subscribe")
+INCREMENT = Route("POST /increment")
+RESET = Route("POST /reset")
 DEFAULT_LOCALE = "en-US"
 LANGUAGES = {"en-US": "English", "pl": "Polski"}
 BASE_DIR = Path(__file__).resolve().parent
@@ -63,7 +61,7 @@ async def bootstrap(app: App, span: Span):
             increment_url=INCREMENT.href(),
             reset_url=RESET.href(),
         )
-        responses.html(w, page)
+        w.html(SafeString(page))
 
     async def subscribe(c: Context, w: Writer) -> None:
         locale = request_locale(c)
@@ -76,24 +74,30 @@ async def bootstrap(app: App, span: Span):
         # Subscribe before rendering so an update cannot fall into a gap.
         async with relay.subscribe("counter") as live:
             sse = SSE(w)
-            sse.patch_elements(counter_view())
+            sse.patch_elements(SafeString(counter_view()))
             async for _ in c.alive(live):
-                sse.patch_elements(counter_view())
+                sse.patch_elements(SafeString(counter_view()))
 
     async def increment(c: Context, w: Writer) -> None:
         nonlocal count
         count += 1
         relay.publish("counter", None)
-        responses.empty(w)
+        w.empty()
 
     async def reset(c: Context, w: Writer) -> None:
         nonlocal count
         count = 0
         relay.publish("counter", None)
-        responses.empty(w)
+        w.empty()
 
     app.add(HOME, home)
     app.add(SUBSCRIBE, subscribe)
     app.add(INCREMENT, increment)
     app.add(RESET, reset)
     yield
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    asyncio.run(serve(bootstrap))

@@ -1,9 +1,12 @@
 [project]
 name = "stario-gettext-example"
 version = "0.0.0"
-description = "Python gettext localization with Stario (main:bootstrap)"
-requires-python = ">=3.14"
+description = "Python gettext localization with Stario"
+requires-python = ">=3.12"
 dependencies = [
-    "stario>=4,<5",
+    "stario>=5,<6",
     "babel>=2.18,<3",
 ]
+
+[tool.uv.sources]
+stario = { path = "../../" }

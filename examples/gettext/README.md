@@ -8,11 +8,11 @@ URL, so each version can be bookmarked or shared.
 ## Run
 
 ```bash
-git clone https://github.com/bobowski/stario.git
+git clone https://github.com/stariodev/stario.git
 cd stario/examples/gettext
 uv sync
 uv run pybabel compile --directory locales --domain messages
-uv run stario watch main:bootstrap
+uv run python -m main
 ```
 
 Open http://127.0.0.1:8000. Try counts **1**, **2**, **5**, **12**, and **22**

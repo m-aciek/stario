@@ -6,10 +6,10 @@ SSE, and an in-process Relay. Tabs share the count and can use different languag
 ## Run
 
 ```bash
-git clone https://github.com/bobowski/stario.git
+git clone https://github.com/stariodev/stario.git
 cd stario/examples/jinja-fluent
 uv sync
-uv run stario watch main:bootstrap
+uv run python -m main
 ```
 
 Open http://127.0.0.1:8000 in two tabs. Choose **Polski** in one and submit

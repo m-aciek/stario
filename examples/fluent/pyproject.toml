@@ -1,12 +1,15 @@
 [project]
 name = "stario-fluent-example"
 version = "0.0.0"
-description = "Fluent localization with Stario markup (main:bootstrap)"
-requires-python = ">=3.14"
+description = "Fluent localization with Stario markup"
+requires-python = ">=3.12"
 dependencies = [
-    "stario>=4,<5",
+    "stario>=5,<6",
     "fluent.runtime>=0.4,<0.5",
 ]
+
+[tool.uv.sources]
+stario = { path = "../../" }
 
 [dependency-groups]
 dev = [

@@ -1,0 +1,14 @@
+{
+  "page-title": "MessageFormat 2 ze Stario",
+  "intro": "Przełączaj język i zobacz, jak MessageFormat 2 obsługuje zmienne, liczbę mnogą i formatowanie zależne od języka.",
+  "language-label": "Język",
+  "name-label": "Twoje imię",
+  "count-label": "Liczba wiadomości",
+  "update-button": "Odśwież podgląd",
+  "preview-heading": "Podgląd",
+  "guest-name": "znajoma osobo",
+  "greeting": "Cześć, {$name}!",
+  "item-count": ".input {$count :number}\n.match $count\none {{Masz {$count :number} wiadomość.}}\nfew {{Masz {$count :number} wiadomości.}}\nmany {{Masz {$count :number} wiadomości.}}\n* {{Masz {$count :number} wiadomości.}}",
+  "price": "Przykładowa cena: {$price :currency currency=USD}",
+  "invalid-count": "Wpisz liczbę całkowitą od 0 do 1000000."
+}

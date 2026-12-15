@@ -1,0 +1,14 @@
+{
+  "page-title": "MessageFormat 2 with Stario",
+  "intro": "Switch languages and see MessageFormat 2 handle variables, plurals, and localized formatting.",
+  "language-label": "Language",
+  "name-label": "Your name",
+  "count-label": "Number of messages",
+  "update-button": "Update preview",
+  "preview-heading": "Preview",
+  "guest-name": "friend",
+  "greeting": "Hello, {$name}!",
+  "item-count": ".input {$count :number}\n.match $count\none {{You have {$count :number} message.}}\n* {{You have {$count :number} messages.}}",
+  "price": "Example price: {$price :currency currency=USD}",
+  "invalid-count": "Enter a whole number from 0 to 1000000."
+}

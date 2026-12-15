@@ -1,0 +1,76 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[[package]]
+name = "babel"
+version = "2.19.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz", hash = "sha256:fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27", size = 10695455, upload-time = "2026-11-24T20:14:32.427Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/3b/ddf4b07be846bfa361683729b5948c9c61a87fbdf09e69540d8e586bb7c5/babel-2.19.0-py3-none-any.whl", hash = "sha256:6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b", size = 10983582, upload-time = "2026-11-24T20:14:30.163Z" },
+]
+
+[[package]]
+name = "click"
+version = "8.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz", hash = "sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4", size = 399151, upload-time = "2026-11-06T17:37:01.021Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl", hash = "sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37", size = 126163, upload-time = "2026-11-06T17:36:59.287Z" },
+]
+
+[[package]]
+name = "messageformat2"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "babel" },
+    { name = "click" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/16/8d/1cde8a5135ee3a124acdfaac69461c52716a5aabcb6600a1f4c559d7c11a/messageformat2-1.1.0.tar.gz", hash = "sha256:81750770e7dac7264e74a4c83a0aecd44c1600f13b8f3bed3e2600714a4c5e43", size = 114612, upload-time = "2026-11-04T23:08:29.684Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/7b/329be5198b6c591f091fc78b1c395a409e2ea1161070ac360d1aa853ae99/messageformat2-1.1.0-py3-none-any.whl", hash = "sha256:879abeeabfa31656de6e67278f6d362751b5c9f798f963e78fe7866719154e74", size = 30821, upload-time = "2026-11-04T23:08:27.34Z" },
+]
+
+[[package]]
+name = "stario"
+version = "5.11.2"
+source = { directory = "../../" }
+
+[package.metadata]
+requires-dist = [{ name = "uvloop", marker = "sys_platform != 'win32' and extra == 'uvloop'", specifier = ">=0.21.0,<1" }]
+provides-extras = ["uvloop"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "cython", specifier = ">=3.1,<4" },
+    { name = "hypothesis", specifier = ">=6.148" },
+    { name = "pyrefly", specifier = ">=1.4" },
+    { name = "pytest", specifier = ">=8.4.1" },
+    { name = "pytest-asyncio", specifier = ">=1.4.0" },
+    { name = "pytest-timeout", specifier = ">=2.3" },
+    { name = "ruff", specifier = ">=0.12.8" },
+    { name = "setuptools", specifier = ">=77" },
+]
+test = [
+    { name = "hypothesis", specifier = ">=6.148" },
+    { name = "pytest", specifier = ">=8.4.1" },
+    { name = "pytest-asyncio", specifier = ">=1.4.0" },
+    { name = "pytest-timeout", specifier = ">=2.3" },
+]
+
+[[package]]
+name = "stario-messageformat2-example"
+version = "0.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "messageformat2" },
+    { name = "stario" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "messageformat2", specifier = ">=1,<2" },
+    { name = "stario", directory = "../../" },
+]

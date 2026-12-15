@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ locale }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ t("page-title") }}</title>
+    <script type="module" src="{{ datastar_url }}"></script>
+  </head>
+  <body style="font-family: system-ui; padding: 2rem; max-width: 36rem; margin: 0 auto; line-height: 1.6;">
+    <main data-init='@get({{ subscribe_url | tojson }}, {retry: "always"})'>
+      <h1>{{ t("page-title") }}</h1>
+      <form method="get" action="{{ home_url }}">
+        <label>
+          {{ t("language-label") }}
+          <select name="lang">
+            {% for code, label in languages.items() %}
+            <option value="{{ code }}" lang="{{ code }}"{% if code == locale %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">{{ t("language-button") }}</button>
+      </form>
+      <p>{{ t("intro") }}</p>
+
+      {% include "counter.html.jinja" %}
+
+      <p>
+        <button type="button" data-on:click='@post({{ increment_url | tojson }})'>{{ t("increment-button") }}</button>
+        <button type="button" data-on:click='@post({{ reset_url | tojson }})'>{{ t("reset-button") }}</button>
+      </p>
+      <details>
+        <summary>{{ t("details-heading") }}</summary>
+        <p>{{ t("details-text") }}</p>
+      </details>
+      <section>
+        <h2>{{ t("fallback-heading") }}</h2>
+        <p id="fallback" lang="{{ default_locale }}">{{ t("fallback-message") }}</p>
+      </section>
+      <noscript>{{ t("javascript-required") }}</noscript>
+    </main>
+  </body>
+</html>

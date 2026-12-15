@@ -94,6 +94,9 @@ test = [
 ]
 dev = [
     { include-group = "test" },
+    "fluent.runtime>=0.4,<0.5",
+    "jinja2>=3.1,<4",
+    "messageformat2>=1,<2",
     "cython>=3.1,<4",
     "pyrefly>=1.4",
     "ruff>=0.12.8",
@@ -114,8 +117,21 @@ timeout_method = "thread"
 [tool.pyrefly]
 python-version = "3.12"
 project-includes = ["src", "tests", "examples"]
-project-excludes = ["benchmarks", "examples/jinja", "**/.venv", "**/__pycache__"]
-search-path = [".", "src", "examples/chat-room"]
+project-excludes = [
+    "benchmarks",
+    "examples/jinja",
+    "examples/fluent/tests",
+    "examples/jinja-fluent/tests",
+    "**/.venv",
+    "**/__pycache__",
+]
+search-path = [
+    ".",
+    "src",
+    "examples/chat-room",
+    "examples/fluent",
+    "examples/jinja-fluent",
+]
 
 [tool.ruff]
 target-version = "py312"

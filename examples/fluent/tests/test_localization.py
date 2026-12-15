@@ -72,7 +72,7 @@ async def test_invalid_count_is_localized(count):
         )
         assert response.status_code == 400
         assert response.headers.get("content-language") == "pl"
-        assert "accept-language" in response.headers.get("vary").lower()
+        assert "accept-language" in (response.headers.get("vary") or "").lower()
         assert response.text == "Wpisz liczbę całkowitą od 0 do 1000000."
 
 
@@ -159,7 +159,7 @@ async def test_accept_language_negotiation(header, locale):
         assert page.status_code == 200
         assert page.headers.get("content-language") == locale
         assert f'<html lang="{locale}">' in page.text
-        assert "accept-language" in page.headers.get("vary").lower()
+        assert "accept-language" in (page.headers.get("vary") or "").lower()
 
 
 async def test_language_query_does_not_override_header():

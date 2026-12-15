@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 from messageformat2 import Message
-
 from stario import App, Context, Route, Span, Writer, h, serve
 
 HOME = Route("GET /")

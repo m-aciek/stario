@@ -4,7 +4,8 @@ Run with: uv run python -m main
 """
 
 import re
-from gettext import GNUTranslations, NullTranslations, translation as load_translation
+from gettext import GNUTranslations, NullTranslations
+from gettext import translation as load_translation
 from pathlib import Path
 
 from stario import App, Context, Route, Span, Writer, h, serve
@@ -100,7 +101,9 @@ def home_view(
             h.Main(
                 h.H1(t("Python gettext with Stario")),
                 h.P(
-                    t("Switch languages and see gettext translate messages and plurals.")
+                    t(
+                        "Switch languages and see gettext translate messages and plurals."
+                    )
                 ),
                 h.Form(
                     {"method": "get", "action": HOME.href()},

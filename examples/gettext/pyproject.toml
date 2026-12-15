@@ -1,0 +1,9 @@
+[project]
+name = "stario-gettext-example"
+version = "0.0.0"
+description = "Python gettext localization with Stario (main:bootstrap)"
+requires-python = ">=3.14"
+dependencies = [
+    "stario>=4,<5",
+    "babel>=2.18,<3",
+]

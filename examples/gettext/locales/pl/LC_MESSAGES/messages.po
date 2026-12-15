@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: stario-gettext-example 0.0.0\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Python gettext with Stario"
+msgstr "Python gettext ze Stario"
+
+msgid "Switch languages and see gettext translate messages and plurals."
+msgstr "Przełącz język i zobacz, jak gettext tłumaczy komunikaty i formy liczby mnogiej."
+
+msgid "Language"
+msgstr "Język"
+
+msgid "Your name"
+msgstr "Twoje imię"
+
+msgid "Number of items"
+msgstr "Liczba elementów"
+
+msgid "Update preview"
+msgstr "Odśwież podgląd"
+
+msgid "Preview"
+msgstr "Podgląd"
+
+msgid "friend"
+msgstr "przyjacielu"
+
+msgid "Hello, {name}!"
+msgstr "Cześć, {name}!"
+
+msgid "You have {count} item."
+msgid_plural "You have {count} items."
+msgstr[0] "Masz {count} element."
+msgstr[1] "Masz {count} elementy."
+msgstr[2] "Masz {count} elementów."
+
+msgid "Enter a whole number from 0 to 1000000."
+msgstr "Wpisz liczbę całkowitą od 0 do 1000000."
